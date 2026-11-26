@@ -23,7 +23,7 @@ export default async function (req, res) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "deepseek-ai/DeepSeek-V4-Flash:novita",
+          model: "meta-llama/Llama-3.1-8B-Instruct",
           messages: [{ role: "user", content: `${prompt} ${inputs}` }],
           max_tokens: 2048,
         }),
