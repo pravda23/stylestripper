@@ -3,7 +3,7 @@ export default async function (req, res) {
     return res.status(405).json({ error: "Only POST requests are allowed" });
   }
 
-  const apiKey = process.env.HF_API_KEY;
+  const apiKey = process.env.OR_API_KEY;
   const { inputs, prompt } = req.body;
 
   console.log("Inference request:", prompt, inputs);
@@ -15,7 +15,7 @@ export default async function (req, res) {
 
   try {
     const response = await fetch(
-      "https://router.huggingface.co/v1/chat/completions",
+      "https://openrouter.ai/api/v1/chat/completions",
       {
         method: "POST",
         headers: {
@@ -23,7 +23,7 @@ export default async function (req, res) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "meta-llama/Llama-3.1-8B-Instruct",
+          model: "openai/gpt-4o",
           messages: [{ role: "user", content: `${prompt} ${inputs}` }],
           max_tokens: 2048,
         }),
