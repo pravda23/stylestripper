@@ -23,7 +23,7 @@ export default async function (req, res) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "openai/gpt-4o",
+          model: "nvidia/nemotron-3.5-lightning:free",
           messages: [{ role: "user", content: `${prompt} ${inputs}` }],
           max_tokens: 2048,
         }),
